@@ -1,0 +1,144 @@
+/* Durazno = dónde mirar. No se usa para nada más. */
+:root {
+  --negro: #111111;
+  --linea: #34312d;
+  --crema: #fcfaf5;
+  --apoyo: #b3ada3;
+  --durazno: #f0a874;
+  --borde: 1.25rem;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; background: var(--negro); }
+body {
+  background: var(--negro); color: var(--crema);
+  font: 400 1.0625rem/1.45 "Mona Sans", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+main { overflow: hidden; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; }
+ol, ul { list-style: none; padding: 0; }
+b { font-weight: 700; }
+.apoyo, .guia, .nota { color: var(--apoyo); }
+
+/* Títulos en Advercase, como trazos */
+.letras { display: block; overflow: visible; fill: currentColor; max-width: 100%; }
+h2 .letras { height: 2.5rem; }
+h2 + p { margin-top: 1.25rem; }
+
+/* Marca del codo */
+.marca { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.marca path { vector-effect: non-scaling-stroke; }
+.brazo { stroke: var(--crema); stroke-width: 2.5px; }
+.aro { stroke: var(--negro); stroke-width: 19px; }
+.punto { stroke: var(--durazno); stroke-width: 13px; }
+
+/* Portada */
+.arte { position: relative; aspect-ratio: 1080 / 1400; }
+.arte > img, .arte .marca { position: absolute; inset: auto 0 0; width: 100%; height: auto; aspect-ratio: 1; }
+.arte h1 { position: absolute; inset: 5% 5% auto; }
+.arte h1 .letras { width: 100%; height: auto; }
+.entrada { padding: 0 var(--borde); margin-top: -.5rem; position: relative; }
+.gancho { font-size: 1.625rem; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+.gancho b, .codos { color: var(--durazno); }
+.guia { margin-top: .75rem; }
+.bajar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 1.5rem; }
+.boton { padding: .875rem 1.5rem; border-radius: .5rem; background: var(--crema); color: var(--negro); font-weight: 700; text-decoration: none; }
+.bajar a:not(.boton) { padding: .625rem 0; color: var(--apoyo); }
+.firma { margin-top: 1.5rem; font-weight: 600; }
+
+/* Resumen */
+.indice, .aproximacion, .con-foto { margin-top: 6rem; padding: 0 var(--borde); }
+.indice ol { counter-reset: n; margin-top: 1.5rem; }
+.indice li { counter-increment: n; border-top: 1px solid var(--linea); }
+.indice a { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: .5rem; align-items: baseline; padding: .875rem 0; text-decoration: none; font-weight: 600; }
+.indice a::before { content: counter(n); color: var(--apoyo); }
+.indice a span:last-child { text-align: right; white-space: nowrap; font-weight: 400; }
+
+/* Foto a sangre con el título encima */
+.con-foto > img { width: calc(100% + 2 * var(--borde)); max-width: none; margin: 0 calc(-1 * var(--borde)); }
+.con-foto h2 { position: relative; margin-top: -3rem; }
+.calentamiento ul { margin-top: .75rem; }
+.calentamiento li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: .5rem; padding: .6875rem 0; font-size: 1rem; border-top: 1px solid var(--linea); }
+.calentamiento li span { color: var(--apoyo); font-size: .875rem; }
+.calentamiento h2 + p + p { margin-top: .75rem; }
+.tecnicas h3 { margin-top: 1.5rem; font-size: 1.375rem; font-weight: 750; }
+
+/* Aproximación: el número crece con el peso */
+.aproximacion ol { margin-top: 1.5rem; }
+.aproximacion li { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--linea); font-weight: 600; }
+.aproximacion b { font-stretch: 125%; font-weight: 800; letter-spacing: -.04em; line-height: 1.25; }
+.aproximacion li:nth-child(1) b { font-size: 3.25rem; }
+.aproximacion li:nth-child(2) b { font-size: 4.875rem; }
+.aproximacion li:nth-child(3) b { font-size: 5.5rem; }
+
+/* Ejercicios */
+.ejercicio {
+  position: relative; margin-top: 6rem; display: grid; column-gap: 1rem;
+  grid-template: "final final" "titulo titulo" "inicio datos" "nota nota" / 8.25rem 1fr;
+}
+.ejercicio figure { position: relative; }
+.final { grid-area: final; }
+.final::after { content: ""; position: absolute; inset: 45% -1px -1px; background: linear-gradient(transparent, var(--negro)); }
+.ejercicio h3 { grid-area: titulo; position: relative; z-index: 2; margin: -4.5rem var(--borde) 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.ejercicio h3 .letras { width: 100%; max-height: 4.25rem; }
+.ejercicio h3 span { display: block; margin-top: .625rem; }
+.inicio { grid-area: inicio; margin: 1.25rem 0 0 var(--borde); align-self: start; }
+.inicio .brazo { stroke-width: 2px; }
+.inicio .aro { stroke-width: 14px; }
+.inicio .punto { stroke-width: 9px; }
+figcaption, .cuenta { position: absolute; z-index: 1; padding: .25rem .625rem; background: var(--negro); font-size: .875rem; line-height: 1.3; font-weight: 600; }
+.final figcaption { right: 0; top: 0; }
+.inicio figcaption { left: 0; bottom: 0; }
+.cuenta { left: 0; top: 0; padding-left: var(--borde); }
+.datos { grid-area: datos; margin: 1.125rem var(--borde) 0 0; }
+.sin-inicio .datos { grid-column: 1 / -1; margin-left: var(--borde); }
+.series { font-size: 1.875rem; line-height: 1.15; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; }
+.series + .series { margin-top: .625rem; }
+.series small { display: block; font-size: 1.0625rem; line-height: 1.3; font-weight: 500; font-stretch: 100%; letter-spacing: 0; }
+.extra { font-weight: 600; }
+.extra a { display: block; font-weight: 400; }
+.codos { margin-top: .625rem; font-size: 1.25rem; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.nota { grid-area: nota; margin: 1.125rem var(--borde) 0; }
+.nota b { color: var(--crema); font-weight: 600; }
+
+.cierre { padding-bottom: 5rem; }
+.cierre p { margin-top: 1.25rem; }
+.cierre p b { display: block; font-size: 1.875rem; line-height: 1.2; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; }
+.cierre .gancho { margin-top: 2.25rem; }
+
+@media (min-width: 56rem) {
+  main { max-width: 68rem; margin: 0 auto; padding: 0 2rem; }
+  .portada { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: end; }
+  .entrada { padding: 0 0 5rem; }
+  .gancho { font-size: 2.25rem; }
+  h2 .letras { height: 3.5rem; }
+  .indice, .aproximacion { padding: 0; }
+  .indice a { padding: 1.125rem 0; font-size: 1.25rem; grid-template-columns: 2.5rem 1fr auto; }
+  .con-foto { padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-content: center; }
+  .con-foto > img { grid-row: 1 / span 9; width: 100%; margin: 0; height: 100%; object-fit: cover; }
+  .con-foto h2 { margin-top: 0; }
+  .con-foto h2 .letras { height: auto; width: 100%; max-height: 3.5rem; }
+  .ejercicio { margin-top: 7rem; column-gap: 2rem; grid-template: "final titulo titulo" auto "final inicio datos" auto "final nota nota" 1fr / 1.25fr 12rem 1fr; }
+  .final::after { content: none; }
+  .ejercicio h3 { margin: 0; }
+  .inicio { margin-left: 0; }
+  .datos, .sin-inicio .datos { margin-right: 0; margin-left: 0; }
+  .sin-inicio .datos { grid-column: 2 / -1; }
+  .nota { margin: 1.5rem 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* PDF: hojas del tamaño de un celular */
+@media print {
+  @page { size: 390px 700px; margin: 0; }
+  .pagina { height: 700px; margin: 0; overflow: hidden; break-after: page; break-inside: avoid; }
+  .cierre { break-after: auto; }
+  .bajar { display: none; }
+  .firma { margin-top: 1rem; }
+  .indice, .aproximacion { display: flex; flex-direction: column; justify-content: center; }
+  .indice a { padding: 1.125rem 0; }
+  .ejercicio { align-content: start; }
+  .calentamiento > img { height: 225px; object-fit: cover; object-position: bottom; }
+}
