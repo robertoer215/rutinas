@@ -1,0 +1,42 @@
+/* Páginas de regalos de IA. Se suma a estilo.css. */
+.regalo { padding: 3rem var(--borde) 5rem; }
+.regalo h1 .letras { width: 100%; height: auto; max-height: 15rem; }
+.regalo .gancho { margin-top: 2rem; }
+.regalo section { margin-top: 4rem; }
+.regalo h2 { font-size: 1.625rem; line-height: 1.2; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; text-wrap: balance; }
+.regalo h2 + p { margin-top: .75rem; }
+.regalo button { font: inherit; font-weight: 700; border: 0; cursor: pointer; min-height: 3.25rem; }
+.regalo header .boton { width: 100%; font-size: 1.1875rem; background: var(--durazno); }
+.regalo .segundo { background: none; color: var(--crema); box-shadow: inset 0 0 0 1px var(--apoyo); }
+.regalo button:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; }
+
+.pasos { counter-reset: paso; margin: 1.25rem 0; }
+.pasos li { counter-increment: paso; position: relative; padding: .875rem 0 .875rem 2.25rem; border-top: 1px solid var(--linea); }
+.pasos li::before { content: counter(paso); position: absolute; left: 0; font-weight: 800; color: var(--durazno); }
+.pasos q { display: block; margin-top: .375rem; font-weight: 600; quotes: "“" "”"; }
+
+.frase { margin-top: 1.25rem; font-size: 1.375rem; line-height: 1.35; font-weight: 700; white-space: pre-line; }
+.regalo pre {
+  margin-top: 1.25rem; padding: 1.125rem; max-height: 26rem; overflow: auto;
+  border: 1px solid var(--linea); border-radius: .5rem;
+  font: 400 .9375rem/1.55 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.regalo footer { margin-top: 5rem; }
+
+@media (min-width: 56rem) {
+  .regalo { max-width: 44rem; }
+  .regalo header .boton { width: auto; }
+}
+/* PDF: hoja A4 con fondo blanco, para leer o imprimir */
+@media print {
+  @page { size: A4; margin: 17mm 18mm; }
+  :root { --negro: #ffffff; --crema: #111111; --apoyo: #5c554b; --linea: #ddd6ca; --durazno: #a34a17; }
+  .regalo { padding: 1.25rem 0 0; max-width: none; }
+  .regalo h1 .letras { width: auto; height: 6rem; }
+  .regalo .gancho { margin-top: 1.5rem; }
+  .regalo section { margin-top: 2.25rem; }
+  .regalo footer { margin-top: 2.5rem; break-inside: avoid; }
+  .regalo pre { max-height: none; overflow: visible; font-size: .875rem; }
+  .pasos li, .frase { break-inside: avoid; }
+  .regalo h2 { break-after: avoid; }
+}
