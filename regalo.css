@@ -15,7 +15,7 @@
 .pasos li::before { content: counter(paso); position: absolute; left: 0; font-weight: 800; color: var(--durazno); }
 .pasos q { display: block; margin-top: .375rem; font-weight: 600; quotes: "“" "”"; }
 
-.frase { margin-top: 1.25rem; font-size: 1.375rem; line-height: 1.35; font-weight: 700; white-space: pre-line; }
+.frase { margin-top: 1.25rem; font-size: 1.375rem; line-height: 1.35; font-weight: 700; white-space: pre-line; overflow-wrap: anywhere; }
 .regalo pre {
   margin-top: 1.25rem; padding: 1.125rem; max-height: 26rem; overflow: auto;
   border: 1px solid var(--linea); border-radius: .5rem;
@@ -38,5 +38,5 @@
   .regalo footer { margin-top: 2.5rem; break-inside: avoid; }
   .regalo pre { max-height: none; overflow: visible; font-size: .875rem; }
   .pasos li, .frase { break-inside: avoid; }
-  .regalo h2 { break-after: avoid; }
+  .regalo h2, .regalo h2 + p { break-after: avoid; }
 }
